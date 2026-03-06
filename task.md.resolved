@@ -1,0 +1,27 @@
+# Task List: AI Contract Obligation Monitoring System
+
+## Phase 1: Planning and Research [x]
+- [x] Initial Project Kickoff
+- [x] Define Product Requirements Document (PRD) [prd.md](file:///C:/Users/wwwli/.gemini/antigravity/brain/df5ca845-5ad3-436c-bd3e-2f08f541b9b5/prd.md)
+- [x] Create UI Development Guide [ui_devguide.md](file:///C:/Users/wwwli/.gemini/antigravity/brain/df5ca845-5ad3-436c-bd3e-2f08f541b9b5/ui_devguide.md)
+- [x] Research Audit Trail Implementation (Hibernate Envers vs Custom)
+- [x] Design Database Schema (Obligations + Audit Tables)
+- [x] Documentation Refinement & Review Cycle
+- [x] Create Security & Compliance Policy [security_policy.md](file:///C:/Users/wwwli/.gemini/antigravity/brain/df5ca845-5ad3-436c-bd3e-2f08f541b9b5/security_policy.md)
+
+## Phase 2: Backend Development [/]
+- [/] Initialize Spring Boot Project
+- [ ] Configure JPA & Database Connection
+- [ ] Implement Obligations Core Logic
+- [ ] Implement Audit Trail Mechanism
+- [ ] API Development for Obligation Management
+
+## Phase 3: Frontend Development [ ]
+- [ ] Initialize Frontend Project (Vite + React)
+- [ ] Setup UI Components (Dashboard, Audit Log View)
+- [ ] Integrate with Backend APIs
+
+## Phase 4: Verification & Refinement [ ]
+- [ ] Unit and Integration Testing for Audit Trail
+- [ ] Manual Verification of Change Tracking
+- [ ] Final Documentation and Walkthrough

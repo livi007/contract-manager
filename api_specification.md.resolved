@@ -1,0 +1,46 @@
+# API Specification
+
+## Base URL
+`/api/v1`
+
+## Obligations
+
+### 1. Get All Obligations
+`GET /obligations?page=0&size=20&sort=deadline,asc`
+- **Query Params**: `status`, `type`, `page`, `size`, `sort`.
+- **Response**: Paginated list of Obligation objects.
+
+### 2. Get Obligation Details
+`GET /obligations/{id}`
+
+### 3. Update Obligation
+`PATCH /obligations/{id}`
+- **Request Body**:
+  ```json
+  {
+    "status": "COMPLETED",
+    "deadline": "2026-12-31",
+    "change_reason": "Contractual amendment signed on 2026-03-01",
+    "user_id": "uuid-of-user"
+  }
+  ```
+- **Constraint**: `change_reason` is **mandatory** (enforced by backend validation).
+
+### 4. Trigger AI Re-extraction
+`POST /obligations/{id}/re-extract`
+- **Purpose**: Recalculate obligation details if AI model or context changes.
+- **Response**: `202 Accepted` (Async processing).
+
+## Audit Trail
+
+### 1. Get Audit History for Obligation
+`GET /obligations/{id}/audit?page=0&size=10`
+- **Response**: Paginated list of audit records with diffs.
+
+## Response Standards
+- **Success**: `200 OK`, `201 Created`, `204 No Content`.
+- **Error Codes (RFC 7807)**:
+  - `400 Bad Request`: Validation failed (e.g., missing `change_reason`).
+  - `401 Unauthorized`: Authentication required.
+  - `403 Forbidden`: Insufficient permissions for manual override.
+  - `409 Conflict`: Optimistic locking failure (version mismatch).

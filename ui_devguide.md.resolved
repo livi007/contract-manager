@@ -1,0 +1,28 @@
+# UI Development Guide: LegalTech Aesthetics
+
+## Design Philosophy
+The ACOMS platform should feel **Premium, Secure, and Trustworthy**. We avoid "noisy" designs in favor of a clean, data-first approach.
+
+## Tech Stack
+- **Framework**: Vite + React
+- **Styling**: Vanilla CSS + CSS Variables (Custom Design System)
+- **Typography**: Inter / Outfit (Modern, Professional)
+- **Color Palette**:
+  - `Primary (Navy)`: `#1A2B3C` - Used for headers, sidebars, and primary emphasis.
+  - `Secondary (Slate)`: `#4A5A6A` - Used for secondary text and borders.
+  - `Accent (Gold)`: `#D4AF37` - Highlights legal integrity and high-priority obligations.
+  - `Success (Forest)`: `#2D5A27` - Fulfilled obligations.
+  - `Warning (Amber)`: `#C4781A` - Expiry approaching.
+  - `Danger (Crimson)`: `#8B0000` - Breached obligations.
+- **Typography**:
+  - `Headings`: **Outfit** (Semi-bold) for a modern, structured look.
+  - `Body`: **Inter** for maximum readability across various screen sizes.
+  - `Mono`: **JetBrains Mono** for displaying audit diffs and IDs.
+1. **Obligation Dashboard**: A high-density grid showing status, priority, and latest changes.
+2. **Audit Timeline**: A vertical timeline component for the Audit Trail, showing "What changed" with color-coded diffs (red for removals, green for additions).
+3. **Reason Modal**: A clean dialog box that pops up when a user attempts to edit a field, requiring a "Change Reason".
+
+## Interactive Elements
+- Hover effects on audit logs to show full JSON diffs.
+- Micro-animations for status transitions.
+- Glassmorphism for sidebars and modals to give a premium feel.

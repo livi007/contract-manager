@@ -1,0 +1,25 @@
+# Security & Compliance Policy: Audit Trail Integrity
+
+## Overview
+This policy defines the security controls and compliance standards for the AI Contract Obligation Monitoring System (ACOMS) audit trail, ensuring it remains a "Gold Standard" for legal evidence.
+
+## Data Integrity
+- **Immutability**: Audit logs must be append-only. No application-level logic should allow for the modification or deletion of existing audit records.
+- **Timestamping**: All timestamps must be record-level and sourced from the database server's synchronized clock (UTC).
+- **Versioning**: Every change to an obligation must increment a version number. Any mismatch between expected and actual version during an update (Optimistic Locking) must be logged as a potential conflict or security event.
+
+## Access Control
+- **Least Privilege**: Only authorized compliance officers and auditors should have "Read" access to full audit logs.
+- **Segregation of Duties**: Developers should not have permissions to modify audit data in production environments.
+- **Authentication**: All manual overrides must be tied to a verified `user_id` authenticated via the system's Identity Provider (IdP).
+
+## Compliance Standards
+- **GDPR (Article 30)**: Maintain records of processing activities. The audit trail satisfies this by documenting every data mutation.
+- **SOC 2 (Trust Services Criteria)**:
+  - **Security**: Protect against unauthorized access.
+  - **Availability**: Ensure audit logs are available for review.
+  - **Integrity**: Ensure audit logs are accurate and complete.
+
+## Audit Persistence
+- **Retention**: Audit logs must be retained for at least 7 years (per standard legal compliance for contracts).
+- **Backups**: Audit tables must be part of the high-frequency database backup schedule.

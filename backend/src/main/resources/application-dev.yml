@@ -1,0 +1,38 @@
+# Development profile — uses H2 in-memory database
+# No PostgreSQL, no Flyway, no Docker needed.
+# Run with: .\run-dev.cmd  (or see README)
+
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:acoms_dev;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console     # Browse DB at http://localhost:8080/api/v1/h2-console
+
+  flyway:
+    enabled: false           # H2 → let Hibernate manage schema
+
+# Seed sample data on startup
+app:
+  seed-data: true
+
+logging:
+  level:
+    com.acoms: DEBUG

@@ -1,0 +1,32 @@
+# Implementation Plan: Audit Trail & Project Foundation
+
+This plan outlines the design and implementation of an enterprise-grade AI Contract Obligation Monitoring System with a robust audit trail mechanism.
+
+## Proposed Changes
+
+### [Component] Backend Architecture (Spring Boot)
+We will implement a **Custom Audit Log** mechanism using JPA `@EntityListeners` and Spring Security.
+- **Context Tracking**: A `ChangeContext` (using `ThreadLocal`) will capture the `change_reason` and `is_manual_override` flags during the request lifecycle. Standard Spring Security `SecurityContext` will provide the `user_id`.
+- **Audit Logic**: 
+  1. `ObligationListener` intercepts `@PreUpdate`.
+  2. Compares the current entity with the one in the DB (fetched via a separate `EntityManager` or cached snapshot).
+  3. Computes the delta and persists to `obligation_audit`.
+- **Optimistic Locking**: Use `@Version` on the `Obligation` entity to prevent concurrent modification issues, returning a `409 Conflict` if applicable.
+
+### [Component] AI & Human-in-the-Loop (HITL)
+- **AI Attribution**: Audit logs will flag changes made by the AI service vs. those made by a human user.
+- **Validation**: Backend will validate that any `is_manual_override=true` update contains a non-empty `change_reason`.
+
+### [Component] Database Schema
+- **JSONB Storage**: Diffs will be stored as structured JSON to allow the UI to highlight specific changes (e.g., "Deadline moved from X to Y").
+- **Indexing**: Optimized for the "Audit Timeline" view with compound indexes on `(obligation_id, change_timestamp DESC)`.
+
+## Verification Plan
+
+### Automated Tests
+- **Audit Tests**: Verify that `updateObligation` calls correctly trigger audit row creation.
+- **Validation Tests**: Ensure updates without `change_reason` are rejected with `400 Bad Request`.
+- **Concurrency Tests**: Simulate simultaneous updates to verify optimistic locking.
+
+### Manual Verification
+- **Timeline UI**: Verify that the vertical timeline correctly renders the diffs stored in `JSONB`.

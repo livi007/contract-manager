@@ -1,0 +1,20 @@
+# Product Requirements Document: AI Contract Obligation Monitoring System
+
+## Overview
+The AI Contract Obligation Monitoring System (ACOMS) is an enterprise-grade LegalTech platform. It leverages NLP to extract obligations from complex legal documents and provides a "Source of Truth" for contract compliance. A robust, immutable audit trail is the cornerstone for regulatory compliance (e.g., GDPR, SOC2) and legal defensibility.
+
+## Objectives
+- **AI-Human Synergy**: Facilitate a Human-in-the-Loop (HITL) workflow where AI extractions are verified/corrected by legal experts.
+- **Traceability**: Maintain a forensic-level history of all data mutations.
+- **Compliance Ready**: Provide data for external audits with zero-tamper evidence.
+
+## Functional Requirements
+1. **Audit Logging**: Automatic capture of all CRUD operations on obligations.
+2. **Field-Level Diffing**: Record granular changes in `JSONB` format to visualize exactly which clauses or deadlines were modified.
+3. **Mandatory Justification**: Every manual override of an AI extraction requires a `change_reason` and `user_id`.
+4. **AI Attribution**: Clearly distinguish between AI-generated data and human-corrected data in the audit log.
+5. **Soft Deletion**: Obligations are never hard-deleted; instead, they are marked as 'ARCHIVED' with a corresponding audit entry.
+
+## Non-Functional Requirements
+- **Performance**: Auditing should not significantly impact write latency.
+- **Security**: Audit logs should be read-only for most users.

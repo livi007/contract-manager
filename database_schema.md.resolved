@@ -1,0 +1,75 @@
+# Database Schema Design
+
+## Overview
+The schema is designed to support high-fidelity tracking of contract obligations. We use a primary `obligations` table and a secondary `obligation_audit` table.
+
+## Entity Relationship
+```mermaid
+erDiagram
+    OBLIGATION ||--o{ OBLIGATION_AUDIT : "has history"
+    OBLIGATION {
+        uuid id PK
+        string contract_reference
+        string obligation_type
+        text description
+        string status
+        date deadline
+        int version "Optimistic Locking"
+        jsonb metadata "Extensible attributes"
+        timestamp created_at
+        timestamp updated_at
+    }
+    OBLIGATION_AUDIT {
+        uuid id PK
+        uuid obligation_id FK
+        uuid user_id
+        timestamp change_timestamp
+        jsonb previous_value
+        jsonb new_value
+        text change_reason
+        string action_type
+    }
+```
+
+## SQL Definition (PostgreSQL)
+
+### Obligations Table
+```sql
+CREATE TABLE obligations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    contract_reference VARCHAR(255) NOT NULL,
+    obligation_type VARCHAR(100),
+    description TEXT,
+    status VARCHAR(50) DEFAULT 'PENDING',
+    deadline DATE,
+    version INT DEFAULT 1,
+    metadata JSONB DEFAULT '{}',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_obligations_status ON obligations(status);
+CREATE INDEX idx_obligations_deadline ON obligations(deadline);
+```
+
+### Audit Trail Table
+```sql
+CREATE TABLE obligation_audit (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    obligation_id UUID REFERENCES obligations(id) ON DELETE CASCADE,
+    user_id UUID, 
+    change_timestamp TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    previous_value JSONB,
+    new_value JSONB,
+    change_reason TEXT NOT NULL,
+    action_type VARCHAR(20) NOT NULL,
+    is_ai_generated BOOLEAN DEFAULT FALSE
+);
+
+CREATE INDEX idx_audit_obligation_id ON obligation_audit(obligation_id);
+CREATE INDEX idx_audit_timestamp ON obligation_audit(change_timestamp);
+```
+
+## Implementation Notes
+- **JSONB Usage**: We use `JSONB` for `previous_value` and `new_value` to allow for structured diffing and to stay flexible if the obligation schema evolves.
+- **Indexing**: An index will be created on `obligation_id` and `change_timestamp` in the audit table to ensure fast retrieval of history for the UI.
